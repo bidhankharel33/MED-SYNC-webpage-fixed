@@ -72,9 +72,6 @@ main{padding:20px}
 .color-choice .swatch{width:32px;height:32px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #8aa0a8;transition:transform .12s,box-shadow .12s}
 .color-choice input:checked + .swatch{box-shadow:0 0 0 3px var(--ink);transform:scale(1.08)}
 .color-choice input:focus-visible + .swatch{outline:3px solid #f5a623;outline-offset:2px}
-.color-choice.taken{opacity:.35;cursor:not-allowed}
-.color-choice.taken input{cursor:not-allowed}
-.color-hint{display:block;margin-top:6px;color:var(--mute);font-size:.78rem}
 .med-slot[hidden]{display:none}
 .med-slot{padding:12px;border:1px solid var(--line);border-radius:12px;background:#fff}
 .med-slot.low{border-color:var(--bad);background:#fffafa}
@@ -339,7 +336,7 @@ Object.assign(T.en,{
   stockSummary:"Total pouch stock",stockHelp:"Live data is read from the COPY Firebase project. This view displays up to three schedules per compartment.",
   stockShared:"Stock and pouch color are shared across this compartment's schedules. Edit them in Slot 1.",
   lowStockThresholdGeneric:"Low-stock alert threshold",
-  redColor:"Red",blueColor:"Blue",greenColor:"Green",saveSlot:"Save pouch",colorShared:"This color applies to the whole compartment.",colorTaken:"Used by another compartment",camVideo:"Camera video",camHint:"Paste your ESP32-CAM stream link (usually http://camera-IP:81/stream), then press Show video.",camConnect:"Show video",camStop:"Disconnect",camOpen:"Open in new tab",camUrlLabel:"ESP32-CAM stream link",camAlt:"Live video from the ESP32-CAM",camLoading:"Connecting…",camLive:"Live video",camError:"Could not load the video. Check the link, that the camera is on, and that you are on the same network.",camMixed:"This page is secure (https), so the browser blocks an http:// camera link here. Open the link in a new tab, or use an https:// link.",camInvalid:"Enter a valid link starting with http:// or https://.",
+  redColor:"Red",blueColor:"Blue",greenColor:"Green",saveSlot:"Save pouch",camVideo:"Camera video",camHint:"Paste your ESP32-CAM stream link (usually http://camera-IP:81/stream), then press Show video.",camConnect:"Show video",camStop:"Disconnect",camOpen:"Open in new tab",camUrlLabel:"ESP32-CAM stream link",camAlt:"Live video from the ESP32-CAM",camLoading:"Connecting…",camLive:"Live video",camError:"Could not load the video. Check the link, that the camera is on, and that you are on the same network.",camMixed:"This page is secure (https), so the browser blocks an http:// camera link here. Open the link in a new tab, or use an https:// link.",camInvalid:"Enter a valid link starting with http:// or https://.",
   orangeColor:"Orange",purpleColor:"Purple",pinkColor:"Pink",quantityOnHand:"Quantity on hand",
   compartment_closed:"Compartment closed",human_cleared:"Person no longer detected",alarm_started:"Alarm started",alarm_acknowledged:"Alarm acknowledged",
   morningCompartment:"MORNING",afternoonCompartment:"AFTERNOON",nightCompartment:"NIGHT",
@@ -350,7 +347,7 @@ Object.assign(T.ne,{
   slot:"खण्ड",pouches:"औषधिका थैली र मात्रा समय",medicine:"औषधि",doseTime:"मात्रा समय",pouchColor:"थैलीको रङ",
   remainingDoses:"बाँकी मात्रा",capacityDoses:"थैली क्षमता (मात्रा)",lowStockAt:"कम मौज्दात चेतावनी (मात्रा)",doses:"मात्रा",
   stockSummary:"थैलीहरूको जम्मा मौज्दात",stockHelp:"प्रत्येक खण्डमा फरक रङ, मात्रा र पुनःभण्डारण सीमा भएका तीन समयका थैली छन्।",
-  redColor:"रातो",blueColor:"नीलो",greenColor:"हरियो",saveSlot:"थैली सुरक्षित गर्नुहोस्",colorShared:"यो रङ सम्पूर्ण खण्डमा लागू हुन्छ।",colorTaken:"अर्को खण्डमा प्रयोग भइसकेको",camVideo:"क्यामेरा भिडियो",camHint:"आफ्नो ESP32-CAM को स्ट्रिम लिङ्क (प्रायः http://क्यामेरा-IP:81/stream) टाँस्नुहोस्, अनि भिडियो देखाउनुहोस् थिच्नुहोस्।",camConnect:"भिडियो देखाउनुहोस्",camStop:"जडान हटाउनुहोस्",camOpen:"नयाँ ट्याबमा खोल्नुहोस्",camUrlLabel:"ESP32-CAM स्ट्रिम लिङ्क",camAlt:"ESP32-CAM को प्रत्यक्ष भिडियो",camLoading:"जडान हुँदैछ…",camLive:"प्रत्यक्ष भिडियो",camError:"भिडियो लोड हुन सकेन। लिङ्क, क्यामेरा खुला छ कि छैन र एउटै नेटवर्कमा छ कि छैन जाँच गर्नुहोस्।",camMixed:"यो पेज सुरक्षित (https) भएकाले ब्राउजरले यहाँ http:// क्यामेरा लिङ्क रोक्छ। लिङ्क नयाँ ट्याबमा खोल्नुहोस् वा https:// लिङ्क प्रयोग गर्नुहोस्।",camInvalid:"http:// वा https:// बाट सुरु हुने मान्य लिङ्क लेख्नुहोस्।",
+  redColor:"रातो",blueColor:"नीलो",greenColor:"हरियो",saveSlot:"थैली सुरक्षित गर्नुहोस्",camVideo:"क्यामेरा भिडियो",camHint:"आफ्नो ESP32-CAM को स्ट्रिम लिङ्क (प्रायः http://क्यामेरा-IP:81/stream) टाँस्नुहोस्, अनि भिडियो देखाउनुहोस् थिच्नुहोस्।",camConnect:"भिडियो देखाउनुहोस्",camStop:"जडान हटाउनुहोस्",camOpen:"नयाँ ट्याबमा खोल्नुहोस्",camUrlLabel:"ESP32-CAM स्ट्रिम लिङ्क",camAlt:"ESP32-CAM को प्रत्यक्ष भिडियो",camLoading:"जडान हुँदैछ…",camLive:"प्रत्यक्ष भिडियो",camError:"भिडियो लोड हुन सकेन। लिङ्क, क्यामेरा खुला छ कि छैन र एउटै नेटवर्कमा छ कि छैन जाँच गर्नुहोस्।",camMixed:"यो पेज सुरक्षित (https) भएकाले ब्राउजरले यहाँ http:// क्यामेरा लिङ्क रोक्छ। लिङ्क नयाँ ट्याबमा खोल्नुहोस् वा https:// लिङ्क प्रयोग गर्नुहोस्।",camInvalid:"http:// वा https:// बाट सुरु हुने मान्य लिङ्क लेख्नुहोस्।",
   morningCompartment:"बिहान",afternoonCompartment:"दिउँसो",nightCompartment:"राति",
   manageSlots:"हेर्न र व्यवस्थापन गर्न मात्रा समय छान्नुहोस्",noMedication:"तोकिएको छैन",
   slotSaveError:"औषधि, सही समय र क्षमताभित्रका पूर्णाङ्क मौज्दातहरू लेख्नुहोस्।"
@@ -359,7 +356,7 @@ Object.assign(T.hi,{
   slot:"स्लॉट",pouches:"दवा पाउच और खुराक समय",medicine:"दवा",doseTime:"खुराक का समय",pouchColor:"पाउच का रंग",
   remainingDoses:"बाकी खुराकें",capacityDoses:"पाउच क्षमता (खुराकें)",lowStockAt:"कम स्टॉक चेतावनी (खुराकें)",doses:"खुराकें",
   stockSummary:"पाउच में कुल स्टॉक",stockHelp:"हर खाने में अलग रंग, खुराक संख्या और रीस्टॉक सीमा वाले तीन समय के पाउच हैं।",
-  redColor:"लाल",blueColor:"नीला",greenColor:"हरा",saveSlot:"पाउच सहेजें",colorShared:"यह रंग पूरे खाने पर लागू होता है।",colorTaken:"दूसरे खाने में उपयोग में है",camVideo:"कैमरा वीडियो",camHint:"अपने ESP32-CAM का स्ट्रीम लिंक (आमतौर पर http://कैमरा-IP:81/stream) चिपकाएँ, फिर वीडियो दिखाएँ दबाएँ।",camConnect:"वीडियो दिखाएँ",camStop:"डिस्कनेक्ट करें",camOpen:"नए टैब में खोलें",camUrlLabel:"ESP32-CAM स्ट्रीम लिंक",camAlt:"ESP32-CAM से लाइव वीडियो",camLoading:"कनेक्ट हो रहा है…",camLive:"लाइव वीडियो",camError:"वीडियो लोड नहीं हो सका। लिंक, कैमरा चालू है या नहीं, और एक ही नेटवर्क पर होना जाँचें।",camMixed:"यह पेज सुरक्षित (https) है, इसलिए ब्राउज़र यहाँ http:// कैमरा लिंक रोक देता है। लिंक नए टैब में खोलें या https:// लिंक उपयोग करें।",camInvalid:"http:// या https:// से शुरू होने वाला मान्य लिंक दर्ज करें।",
+  redColor:"लाल",blueColor:"नीला",greenColor:"हरा",saveSlot:"पाउच सहेजें",camVideo:"कैमरा वीडियो",camHint:"अपने ESP32-CAM का स्ट्रीम लिंक (आमतौर पर http://कैमरा-IP:81/stream) चिपकाएँ, फिर वीडियो दिखाएँ दबाएँ।",camConnect:"वीडियो दिखाएँ",camStop:"डिस्कनेक्ट करें",camOpen:"नए टैब में खोलें",camUrlLabel:"ESP32-CAM स्ट्रीम लिंक",camAlt:"ESP32-CAM से लाइव वीडियो",camLoading:"कनेक्ट हो रहा है…",camLive:"लाइव वीडियो",camError:"वीडियो लोड नहीं हो सका। लिंक, कैमरा चालू है या नहीं, और एक ही नेटवर्क पर होना जाँचें।",camMixed:"यह पेज सुरक्षित (https) है, इसलिए ब्राउज़र यहाँ http:// कैमरा लिंक रोक देता है। लिंक नए टैब में खोलें या https:// लिंक उपयोग करें।",camInvalid:"http:// या https:// से शुरू होने वाला मान्य लिंक दर्ज करें।",
   morningCompartment:"सुबह",afternoonCompartment:"दोपहर",nightCompartment:"रात",
   manageSlots:"देखने और प्रबंधित करने के लिए स्लॉट चुनें",noMedication:"सेट नहीं",
   slotSaveError:"दवा, सही समय और क्षमता के भीतर पूर्णांक स्टॉक मान दर्ज करें।"
@@ -368,7 +365,7 @@ Object.assign(T.ta,{
   slot:"இடம்",pouches:"மருந்துப் பைகள் மற்றும் டோஸ் நேரங்கள்",medicine:"மருந்து",doseTime:"டோஸ் நேரம்",pouchColor:"பையின் நிறம்",
   remainingDoses:"மீதமுள்ள டோஸ்கள்",capacityDoses:"பை கொள்ளளவு (டோஸ்கள்)",lowStockAt:"குறைந்த இருப்பு எச்சரிக்கை (டோஸ்கள்)",doses:"டோஸ்கள்",
   stockSummary:"பைகளின் மொத்த இருப்பு",stockHelp:"ஒவ்வொரு பெட்டியிலும் தனித்த நிறம், டோஸ் எண்ணிக்கை மற்றும் மீள்நிரப்பு வரம்புகளுடன் மூன்று நேரப் பைகள் உள்ளன.",
-  redColor:"சிவப்பு",blueColor:"நீலம்",greenColor:"பச்சை",saveSlot:"பையைச் சேமி",colorShared:"இந்த நிறம் முழு பெட்டிக்கும் பொருந்தும்.",colorTaken:"மற்றொரு பெட்டியில் பயன்படுத்தப்படுகிறது",camVideo:"கேமரா வீடியோ",camHint:"உங்கள் ESP32-CAM ஸ்ட்ரீம் இணைப்பை (பொதுவாக http://கேமரா-IP:81/stream) ஒட்டி, வீடியோவைக் காட்டு என்பதை அழுத்தவும்.",camConnect:"வீடியோவைக் காட்டு",camStop:"துண்டி",camOpen:"புதிய தாவலில் திற",camUrlLabel:"ESP32-CAM ஸ்ட்ரீம் இணைப்பு",camAlt:"ESP32-CAM நேரலை வீடியோ",camLoading:"இணைகிறது…",camLive:"நேரலை வீடியோ",camError:"வீடியோவை ஏற்ற முடியவில்லை. இணைப்பு, கேமரா இயக்கத்தில் உள்ளதா, ஒரே நெட்வொர்க்கில் உள்ளீர்களா என்பதைச் சரிபார்க்கவும்.",camMixed:"இந்தப் பக்கம் பாதுகாப்பானது (https) என்பதால் உலாவி இங்கே http:// கேமரா இணைப்பைத் தடுக்கும். இணைப்பை புதிய தாவலில் திறக்கவும் அல்லது https:// இணைப்பைப் பயன்படுத்தவும்.",camInvalid:"http:// அல்லது https:// இல் தொடங்கும் சரியான இணைப்பை உள்ளிடவும்.",
+  redColor:"சிவப்பு",blueColor:"நீலம்",greenColor:"பச்சை",saveSlot:"பையைச் சேமி",camVideo:"கேமரா வீடியோ",camHint:"உங்கள் ESP32-CAM ஸ்ட்ரீம் இணைப்பை (பொதுவாக http://கேமரா-IP:81/stream) ஒட்டி, வீடியோவைக் காட்டு என்பதை அழுத்தவும்.",camConnect:"வீடியோவைக் காட்டு",camStop:"துண்டி",camOpen:"புதிய தாவலில் திற",camUrlLabel:"ESP32-CAM ஸ்ட்ரீம் இணைப்பு",camAlt:"ESP32-CAM நேரலை வீடியோ",camLoading:"இணைகிறது…",camLive:"நேரலை வீடியோ",camError:"வீடியோவை ஏற்ற முடியவில்லை. இணைப்பு, கேமரா இயக்கத்தில் உள்ளதா, ஒரே நெட்வொர்க்கில் உள்ளீர்களா என்பதைச் சரிபார்க்கவும்.",camMixed:"இந்தப் பக்கம் பாதுகாப்பானது (https) என்பதால் உலாவி இங்கே http:// கேமரா இணைப்பைத் தடுக்கும். இணைப்பை புதிய தாவலில் திறக்கவும் அல்லது https:// இணைப்பைப் பயன்படுத்தவும்.",camInvalid:"http:// அல்லது https:// இல் தொடங்கும் சரியான இணைப்பை உள்ளிடவும்.",
   morningCompartment:"காலை",afternoonCompartment:"மதியம்",nightCompartment:"இரவு",
   manageSlots:"பார்க்கவும் நிர்வகிக்கவும் டோஸ் இடங்களைத் தேர்ந்தெடுக்கவும்",noMedication:"அமைக்கப்படவில்லை",
   slotSaveError:"மருந்து, சரியான நேரம் மற்றும் கொள்ளளவுக்குள் முழு எண் இருப்பை உள்ளிடவும்."
@@ -455,6 +452,12 @@ function updateLiveState(data){
   const schedules = data.schedules && Array.isArray(data.schedules.schedules) ? data.schedules.schedules : [];
   const stockState = data.stock && Array.isArray(data.stock.compartments) ? data.stock.compartments : [];
   const status = data.deviceStatus && typeof data.deviceStatus === "object" ? data.deviceStatus : {};
+  // Colors chosen per slot in this dashboard: /medsync/slotColors/<c1|c2|c3>/<slot1|slot2|slot3>
+  const slotColorData = data.slotColors && typeof data.slotColors === "object" ? data.slotColors : {};
+  const slotColor = (key, slotId, fallback) => {
+    const saved = slotColorData[key] && typeof slotColorData[key] === "object" ? slotColorData[key][slotId] : null;
+    return POUCH_COLORS.includes(saved) ? saved : fallback;
+  };
   const doorStates = new Map((Array.isArray(status.compartments) ? status.compartments : [])
     .filter(item => item && [1,2,3].includes(Number(item.compartment)))
     .map(item => [Number(item.compartment), item.doorOpen === true]));
@@ -485,7 +488,7 @@ function updateLiveState(data){
         medicine:typeof stock.medicineName === "string" && stock.medicineName ? stock.medicineName :
           (typeof schedule.name === "string" ? schedule.name : ""),
         time:validDoseTime(schedule.time) ? schedule.time : "",
-        pouch:DATABASE_POUCH_COLORS.includes(stock.color) ? stock.color : DATABASE_POUCH_COLORS[number-1],
+        pouch:slotColor(key,"slot"+(index+1),DATABASE_POUCH_COLORS.includes(stock.color) ? stock.color : DATABASE_POUCH_COLORS[number-1]),
         stock:normalizeCopyQuantity(stock.quantity),
         capacity:null,
         lowStockAt:normalizeCopyQuantity(stock.lowStockThreshold) ?? 0,
@@ -497,7 +500,7 @@ function updateLiveState(data){
       const index = Object.keys(slots).length+1;
       slots["slot"+index] = {
         scheduleId:"",days:[0,1,2,3,4,5,6],medicine:"",time:"",
-        pouch:DATABASE_POUCH_COLORS[number-1],stock:normalizeCopyQuantity(stock.quantity),
+        pouch:slotColor(key,"slot"+index,DATABASE_POUCH_COLORS[number-1]),stock:normalizeCopyQuantity(stock.quantity),
         capacity:null,lowStockAt:normalizeCopyQuantity(stock.lowStockThreshold) ?? 0,
         unit:typeof stock.unit === "string" ? stock.unit : "doses",enabled:false
       };
@@ -584,7 +587,7 @@ if (LIVE) {
 
       setViewMode(authRole === "patient");
       $("#viewMode").hidden = authRole === "patient";
-      const liveData = {schedules:null,stock:null,deviceStatus:null,events:null};
+      const liveData = {schedules:null,stock:null,deviceStatus:null,events:null,slotColors:null};
       const loaded = new Set();
       const approvalHint = " Verify this UID in Firebase Authentication, then approve it once at /medsyncAccess/"+user.uid+"/role as either \"guardian\" or \"patient\" after deploying the database rules.";
       const onData = key => snapshot => {
@@ -604,6 +607,8 @@ if (LIVE) {
       db.ref("medsync/deviceStatus").on("value", onData("deviceStatus"), error => setWriteStatus("Could not read device status ("+error.code+"): "+error.message+approvalHint,"error"));
       db.ref("medsync/events").orderByChild("receivedAtMs").limitToLast(150)
         .on("value", onData("events"), error => setWriteStatus("Could not read events ("+error.code+"): "+error.message+approvalHint,"error"));
+      db.ref("medsync/slotColors").on("value", snapshot => { liveData.slotColors = snapshot.val(); updateLiveState(liveData); },
+        error => setWriteStatus("Could not read slot colors ("+error.code+"): "+error.message,"error"));
       db.ref(".info/connected").on("value", s => { firebaseConnected = !!s.val(); render(); });
       setTimeout(() => ready = true, 2500);
     } catch (error) {
@@ -743,20 +748,12 @@ function renderComps(){
     const drawerState = c.drawer === "open" ? t("open") : c.drawer === "closed" ? t("closed") : t("unknown");
     const visibleSlots = slotViews[k] || (slotViews[k] = new Set(["slot1"]));
     const band = slots.map((slot,i) => `${POUCH[slot.pouch]||"#999"} ${i*100/3}% ${(i+1)*100/3}%`).join(",");
-    const availableColors = liveProject ? DATABASE_POUCH_COLORS : POUCH_COLORS;
-    // Live data keeps one color per compartment, and two compartments cannot share a color.
-    const takenColors = new Set();
-    if (liveProject) Object.keys(cs).forEach(other => {
-      if (other === k || !safeKey(other)) return;
-      const first = medicationSlots(cs[other] || {})[0];
-      if (first) takenColors.add(first.pouch);
-    });
+    const availableColors = POUCH_COLORS;
     const colorPicker = slot => `<fieldset class="color-field"><legend>${t("pouchColor")}</legend>
             <div class="color-swatches" role="radiogroup">${availableColors.map(color => {
-              const taken = takenColors.has(color), name = t(color+"Color");
-              return `<label class="color-choice ${taken?"taken":""}" title="${esc(name+(taken?" - "+t("colorTaken"):""))}"><input type="radio" name="color-${k}-${slot.id}" value="${color}" aria-label="${esc(name)}" data-color-pick data-compartment="${k}" data-slot="${slot.id}" ${slot.pouch===color?"checked":""} ${taken?"disabled":""}><span class="swatch" style="background:${POUCH[color]}"></span></label>`;
+              const name = t(color+"Color");
+              return `<label class="color-choice" title="${esc(name)}"><input type="radio" name="color-${k}-${slot.id}" value="${color}" aria-label="${esc(name)}" data-color-pick data-compartment="${k}" data-slot="${slot.id}" ${slot.pouch===color?"checked":""}><span class="swatch" style="background:${POUCH[color]}"></span></label>`;
             }).join("")}</div>
-            ${liveProject ? `<small class="color-hint">${t("colorShared")}</small>` : ""}
           </fieldset>`;
     const slotMarkup = slots.map((slot,index) => {
       const lowSlot = slot.enabled && slot.stock !== null && slot.stock <= slot.lowStockAt;
@@ -1021,16 +1018,11 @@ async function saveMedsyncSlot(key, slotId, medicine, time, pouch, quantity, low
       stockError = new Error("The selected stock compartment is missing.");
       return;
     }
-    if (records.some((item,index) => index !== stockIndex && item.color === pouch)) {
-      stockError = new Error("Choose a pouch color not used by another compartment.");
-      return;
-    }
     const previous = records[stockIndex];
     records[stockIndex] = Object.assign({},previous,{
       medicineName:medicine,
       quantity,
-      lowStockThreshold:lowStockAt,
-      color:pouch
+      lowStockThreshold:lowStockAt
     });
     return {
       version:state.version+1,
@@ -1042,7 +1034,12 @@ async function saveMedsyncSlot(key, slotId, medicine, time, pouch, quantity, low
   if (!stockResult.committed) {
     throw new Error("Schedule saved, but stock was not saved: "+(stockError ? stockError.message : "stock update was not committed."));
   }
-  setWriteStatus("Saved schedule and stock to Firebase.","success");
+  try {
+    await liveDatabase.ref("medsync/slotColors/"+key+"/"+slotId).set(pouch);
+  } catch (error) {
+    throw new Error("Schedule and stock saved, but the slot color was not saved: "+error.message);
+  }
+  setWriteStatus("Saved schedule, stock and slot color to Firebase.","success");
 }
 
 /* ---------- 5. Guardian alerts (sound + browser notification) ---------- */
@@ -1083,18 +1080,13 @@ document.addEventListener("change", e => {
   if (!input || !safeKey(input.dataset.compartment) || !/^slot[1-3]$/.test(input.dataset.slot) ||
       !Object.prototype.hasOwnProperty.call(POUCH,input.value)) return;
   const key = input.dataset.compartment, color = input.value;
-  // Live data shares one color per compartment, so every slot of it follows the pick.
-  (liveProject ? ["slot1","slot2","slot3"] : [input.dataset.slot]).forEach(id => {
+  [input.dataset.slot].forEach(id => {
     const panel = document.querySelector('.med-slot[data-compartment="'+key+'"][data-slot-panel="'+id+'"]');
     const swatch = panel && panel.querySelector(".pouch-swatch");
     if (swatch) swatch.style.background = POUCH[color];
     const chip = document.getElementById("view-"+key+"-"+id);
     const dot = chip && chip.parentElement.querySelector("[data-chip-dot]");
     if (dot) dot.style.background = POUCH[color];
-    if (liveProject) {
-      const radio = document.querySelector('input[name="color-'+key+'-'+id+'"][value="'+color+'"]');
-      if (radio && !radio.disabled) radio.checked = true;
-    }
   });
 });
 
@@ -1145,7 +1137,7 @@ document.addEventListener("click", e => {
       (capacity == null ? null : normalizeStock($("#stock-"+key+"-"+slotId).value, capacity));
     const lowStockAt = liveProject ? normalizeCopyQuantity(thresholdValue) :
       (capacity == null ? null : normalizeStock($("#low-"+key+"-"+slotId).value, capacity));
-    const allowedColors = liveProject ? DATABASE_POUCH_COLORS : POUCH_COLORS;
+    const allowedColors = POUCH_COLORS;
     if (!medicine || medicine.length > 70 || !validDoseTime(time) || !allowedColors.includes(pouch) ||
         stock == null || lowStockAt == null || (!liveProject && (capacity == null || capacity < 1)))
       return setWriteStatus(liveProject ?
