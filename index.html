@@ -334,7 +334,6 @@ Object.assign(T.en,{
   slot:"Slot",pouches:"Medication pouches and dose slots",medicine:"Medication",doseTime:"Dose time",pouchColor:"Pouch color",
   remainingDoses:"Remaining doses",capacityDoses:"Pouch capacity (doses)",lowStockAt:"Low-stock alert at (doses)",doses:"doses",
   stockSummary:"Total pouch stock",stockHelp:"Live data is read from the COPY Firebase project. This view displays up to three schedules per compartment.",
-  stockShared:"Stock and pouch color are shared across this compartment's schedules. Edit them in Slot 1.",
   lowStockThresholdGeneric:"Low-stock alert threshold",
   redColor:"Red",blueColor:"Blue",greenColor:"Green",saveSlot:"Save pouch",camVideo:"Camera video",camHint:"Paste your ESP32-CAM stream link (usually http://camera-IP:81/stream), then press Show video.",camConnect:"Show video",camStop:"Disconnect",camOpen:"Open in new tab",camUrlLabel:"ESP32-CAM stream link",camAlt:"Live video from the ESP32-CAM",camLoading:"Connecting…",camLive:"Live video",camError:"Could not load the video. Check the link, that the camera is on, and that you are on the same network.",camMixed:"This page is secure (https), so the browser blocks an http:// camera link here. Open the link in a new tab, or use an https:// link.",camInvalid:"Enter a valid link starting with http:// or https://.",
   orangeColor:"Orange",purpleColor:"Purple",pinkColor:"Pink",quantityOnHand:"Quantity on hand",
@@ -769,7 +768,7 @@ function renderComps(){
           ${liveProject?"":`<label for="capacity-${k}-${slot.id}">${t("capacityDoses")}<input id="capacity-${k}-${slot.id}" type="number" min="1" max="100000" value="${slot.capacity}"></label>`}
           ${(!liveProject || index===0) ? `<label for="low-${k}-${slot.id}">${liveProject?t("lowStockThresholdGeneric"):t("lowStockAt")}<input id="low-${k}-${slot.id}" type="number" min="0" max="${liveProject?1000000:slot.capacity}" step="0.001" value="${slot.lowStockAt}"></label>` : ""}
         </div>
-        ${liveProject && index>0 ? `<p class="section-hint">${t("stockShared")}</p>` : `<div class="slot-stock"><div class="kv"><span>${t("stock")}</span><b>${slot.stock === null ? "—" : liveProject ? esc(String(slot.stock)+" "+unit) : slot.stock+" "+unit+" / "+slot.capacity}</b></div>
+        ${liveProject && index>0 ? "" : `<div class="slot-stock"><div class="kv"><span>${t("stock")}</span><b>${slot.stock === null ? "—" : liveProject ? esc(String(slot.stock)+" "+unit) : slot.stock+" "+unit+" / "+slot.capacity}</b></div>
           <div class="bar" ${liveProject?"hidden":""}><i class="${lowSlot?"low":""}" style="width:${slotPct}%"></i></div></div>`}
         <div class="slot-save"><button type="button" data-slot-save="${slot.id}" data-compartment="${k}">${t("saveSlot")}</button></div>
       </section>`;
